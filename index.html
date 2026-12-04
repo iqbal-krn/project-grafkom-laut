@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Lautan, Kapal & Mercusuar 3D - Three.js</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      overflow: hidden;
+      background-color: #000;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    /* Panel Informasi (HUD) di pojok kiri atas */
+    #hud {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 14px 18px;
+      background: rgba(10, 18, 30, 0.72);
+      backdrop-filter: blur(8px);
+      color: #f1f5f9;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      pointer-events: none;
+      max-width: 280px;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+    #hud h1 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: #38bdf8;
+      letter-spacing: 0.3px;
+    }
+    #hud .status-badge {
+      display: inline-block;
+      margin: 6px 0 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    #hud kbd {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+  </style>
+
+  <!-- Import Map: memetakan nama modul 'three' ke file ES Module di CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <h1>Simulasi Lautan & Mercusuar</h1>
+    <div id="time-status" class="status-badge">Waktu: Sore / Senja</div>
+    <div><kbd>W</kbd> <kbd>S</kbd> : Maju / Mundur Kapal</div>
+    <div><kbd>A</kbd> <kbd>D</kbd> : Belok Kiri / Kanan</div>
+    <div><strong>Mouse Drag</strong> : Putar Kamera</div>
+    <div><strong>Scroll</strong> : Zoom In / Out</div>
+  </div>
+
+  <!-- Memanggil file JavaScript utama sebagai ES Module -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
